@@ -1,0 +1,23 @@
+# IDE / local
+.claude/
+.cursor/
+.DS_Store
+*.local
+
+# Experiments, docs, demos — not the app
+docs/
+koren/
+prompt-ab/
+prompt-batch-2/
+prompt-batch-3/
+prompt-batch-4/
+
+# studio build & deps
+studio/node_modules/
+studio/dist/
+studio/tsconfig.tsbuildinfo
+studio/*.local
+
+# tests, smoke, fixtures, internal docs
+studio/docs/
+studio/scripts/
