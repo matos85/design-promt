@@ -1,8 +1,13 @@
-import type {
-  InputHTMLAttributes,
-  ReactNode,
-  SelectHTMLAttributes,
-  TextareaHTMLAttributes,
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  useId,
+  type InputHTMLAttributes,
+  type ReactElement,
+  type ReactNode,
+  type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
 } from 'react'
 
 export function Field({
@@ -12,10 +17,19 @@ export function Field({
   label: string
   children: ReactNode
 }) {
+  const autoId = useId()
+  const child = Children.only(children)
+  let controlId = autoId
+  let linked: ReactNode = children
+  if (isValidElement(child)) {
+    const el = child as ReactElement<{ id?: string }>
+    controlId = el.props.id || autoId
+    linked = cloneElement(el, { id: controlId })
+  }
   return (
     <div className="field">
-      <label>{label}</label>
-      {children}
+      <label htmlFor={controlId}>{label}</label>
+      {linked}
     </div>
   )
 }

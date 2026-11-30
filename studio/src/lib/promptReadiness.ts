@@ -234,3 +234,20 @@ export function promptReadiness(project: Project): PromptReadiness {
     heroReady,
   }
 }
+
+/** Map readiness issue id → studio step id for one-click navigation */
+export function readinessIssueStepId(issueId: string): string {
+  if (issueId.startsWith('empty-module:')) return 'content'
+  if (issueId.startsWith('wireframe-') || issueId.startsWith('adapt:')) return 'wireframe'
+  if (issueId.startsWith('hero-') || issueId.startsWith('award-')) {
+    if (issueId === 'award-precedents') return 'samples'
+    if (issueId === 'award-motion-constraint') return 'brief'
+    if (issueId === 'award-sample-placeholders') return 'samples'
+    return 'hero'
+  }
+  if (issueId.startsWith('font-subset:')) return 'tokens'
+  if (issueId === 'phone-placeholder' || issueId === 'contacts-empty') return 'contactsChannels'
+  if (issueId === 'brand') return 'brand'
+  if (issueId === 'samples') return 'samples'
+  return 'prompts'
+}

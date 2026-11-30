@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { CONTENT_TEMPLATES } from '../data/modules'
 import { AWARD_PRECEDENTS, DEFAULT_AWARD_PRECEDENT_IDS } from '../data/awardPrecedents'
 import {
   applySiteTypeDefaults,
   moveModule,
   seedWireframeFromSchema,
+  siteTypeChangeWouldLoseContent,
   syncContentWithSchema,
   syncDevicesBlock,
 } from '../lib/createProject'
@@ -13,7 +14,8 @@ import { useToast } from '../components/Toast'
 import { downloadText, exportHandoffMarkdown, exportProjectJson } from '../lib/exportHandoff'
 import { uid } from '../lib/id'
 import { buildPromptPack, type PromptMode } from '../lib/prompts'
-import { promptReadiness } from '../lib/promptReadiness'
+import { promptReadiness, readinessIssueStepId } from '../lib/promptReadiness'
+import { parseProjectsFromFile } from '../lib/storage'
 import { useProject } from '../state/ProjectContext'
 import {
   ALL_TARGETS,
@@ -344,9 +346,19 @@ function ErrorsStep() {
 
 function SiteTypeStep() {
   const { project, updateProject } = useProject()
+  const { flash } = useToast()
   if (!project) return null
   const choose = (siteType: SiteType) => {
+    if (siteType === project.siteType) return
+    const risky = siteTypeChangeWouldLoseContent(project)
+    if (risky) {
+      const ok = window.confirm(
+        'В модулях уже есть текст/заметки. Сменить тип сайта? Контент по общим ключам сохранится, отключённые модули просто выключатся.',
+      )
+      if (!ok) return
+    }
     updateProject((p) => applySiteTypeDefaults(p, siteType))
+    flash(risky ? 'Тип сайта обновлён, контент перенесён по ключам модулей' : 'Тип сайта обновлён')
   }
   return (
     <StepShell>
@@ -370,7 +382,7 @@ function SiteTypeStep() {
         ))}
       </div>
       <p className="muted" style={{ marginTop: 12 }}>
-        Выбор подставит типичный набор модулей продающего сайта и шаблоны контента.
+        Выбор подставит типичный набор модулей. Уже набранный текст по ключам модулей сохраняется.
       </p>
     </StepShell>
   )
@@ -1802,8 +1814,9 @@ function FinalCheckStep() {
 }
 
 function HandoffStep() {
-  const { project, updateProject } = useProject()
+  const { project, updateProject, importProjects } = useProject()
   const { flash } = useToast()
+  const fileRef = useRef<HTMLInputElement>(null)
   if (!project) return null
   const md = useMemo(() => exportHandoffMarkdown(project), [project])
   const gaps = emptyEnabledModules(project)
@@ -1848,6 +1861,35 @@ function HandoffStep() {
             flash('JSON скачан')
           }}
         />
+        <IconButton
+          label="Импорт JSON"
+          icon={<IconDownload />}
+          variant="text"
+          onClick={() => fileRef.current?.click()}
+        />
+        <input
+          ref={fileRef}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files?.[0]
+            if (!file) return
+            void parseProjectsFromFile(file)
+              .then((list) => {
+                if (!list.length) {
+                  flash('В файле нет проектов')
+                  return
+                }
+                importProjects(list)
+                flash(`Импортировано: ${list.length}`)
+              })
+              .catch(() => flash('Не удалось прочитать JSON'))
+              .finally(() => {
+                if (fileRef.current) fileRef.current.value = ''
+              })
+          }}
+        />
       </div>
       <pre className="mono">{md.slice(0, 4000)}{md.length > 4000 ? '\n…' : ''}</pre>
     </StepShell>
@@ -1855,7 +1897,7 @@ function HandoffStep() {
 }
 
 function PromptsStep() {
-  const { project, updateProject } = useProject()
+  const { project, updateProject, setStep } = useProject()
   const { flash } = useToast()
   /** Pipeline default: visual per target, then code — not a dump of everything first */
   const [mode, setMode] = useState<PromptMode>('all-targets-separate')
@@ -1881,20 +1923,24 @@ function PromptsStep() {
   const readinessBlocksCode = !readiness.ok && !effectiveAllowAssumption
   const visualBlocksCode = !visualCopied
   const codeBlocked = readinessBlocksCode || visualBlocksCode
+  const blockedPack = pack.filter(
+    (x) => (x.stage === 'code' || x.stage === 'fix') && codeBlocked,
+  )
+  const packAvailable = pack.filter((x) => !blockedPack.includes(x))
+  const packBlockReason = readinessBlocksCode
+    ? `${readiness.critical.length} критических пробелов в брифе`
+    : 'visual-first gate: скопируйте хотя бы один visual-промпт'
 
-  const markCopied = (id: string, stage?: string) => {
+  const markCopied = (id: string, stage?: string | string[]) => {
     setCopied(id)
     if (stage) {
-      setCopiedStages((prev) => new Set(prev).add(stage))
-    }
-    if (id === 'all') {
-      setCopiedStages(new Set(['system', 'visual', 'code', 'a11y', 'fix', 'builder']))
+      const list = Array.isArray(stage) ? stage : [stage]
+      setCopiedStages((prev) => new Set([...prev, ...list]))
     }
     updateProject((p) => ({
       ...p,
       stepStatus: { ...p.stepStatus, prompts: 'done' },
     }))
-    flash('Промпт в буфере')
   }
 
   const copyItem = async (item: (typeof pack)[0]) => {
@@ -1908,6 +1954,7 @@ function PromptsStep() {
     }
     await navigator.clipboard.writeText(item.body)
     markCopied(item.id, item.stage)
+    flash('Промпт в буфере')
   }
 
   const pipelineHint = [
@@ -1957,7 +2004,16 @@ function PromptsStep() {
           <ul style={{ margin: '8px 0 0', paddingLeft: 18 }}>
             {readiness.issues.map((i) => (
               <li key={i.id}>
-                [{i.severity}] {i.message}
+                [{i.severity}]{' '}
+                <button
+                  type="button"
+                  className="btn ghost"
+                  style={{ padding: 0, height: 'auto', font: 'inherit', textAlign: 'left' }}
+                  onClick={() => setStep(readinessIssueStepId(i.id))}
+                  title="Перейти к шагу"
+                >
+                  {i.message}
+                </button>
               </li>
             ))}
           </ul>
@@ -1984,6 +2040,20 @@ function PromptsStep() {
           <p className="muted" style={{ marginTop: 6 }}>
             Скопируйте хотя бы один visual-промпт, прежде чем копировать code/fix.
           </p>
+          <div className="row" style={{ marginTop: 8, flexWrap: 'wrap', gap: 8 }}>
+            {pack
+              .filter((i) => i.stage === 'visual')
+              .map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="btn"
+                  onClick={() => void copyItem(item)}
+                >
+                  Скопировать: {item.title}
+                </button>
+              ))}
+          </div>
           {!locked && (
             <label className="schema-check" style={{ marginTop: 8 }}>
               <input
@@ -2028,18 +2098,34 @@ function PromptsStep() {
       </div>
       <div className="row" style={{ margin: '8px 0 12px' }}>
         <IconButton
-          label="Копировать всю пачку"
+          label={
+            blockedPack.length
+              ? `Копировать пачку (${packAvailable.length} из ${pack.length} — код заблокирован)`
+              : 'Копировать всю пачку'
+          }
           icon={<IconCopy />}
           tone="accent"
           variant="text"
           onClick={async () => {
-            if (codeBlocked) {
-              flash('Закройте readiness / visual-first или включите override')
+            if (!packAvailable.length) {
+              flash(`Нечего копировать: ${packBlockReason}`)
               return
             }
-            const all = pack.map((x) => `### ${x.title}\n\n${x.body}`).join('\n\n---\n\n')
+            const all = packAvailable
+              .map((x) => `### ${x.title}\n\n${x.body}`)
+              .join('\n\n---\n\n')
             await navigator.clipboard.writeText(all)
-            markCopied('all')
+            const stages = [
+              ...new Set(packAvailable.map((x) => x.stage).filter(Boolean) as string[]),
+            ]
+            markCopied('all', stages)
+            if (blockedPack.length) {
+              flash(
+                `Скопировано ${packAvailable.length} из ${pack.length}. Код и fix не скопированы: ${packBlockReason}`,
+              )
+            } else {
+              flash('Промпт в буфере')
+            }
           }}
         />
       </div>

@@ -20,6 +20,7 @@ interface ProjectContextValue {
   updateProject: (updater: (p: Project) => Project) => void
   deleteProject: (id: string) => void
   setStep: (stepId: string) => void
+  importProjects: (incoming: Project[]) => void
 }
 
 const ProjectContext = createContext<ProjectContextValue | null>(null)
@@ -80,6 +81,12 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
     [updateProject],
   )
 
+  const importProjects = useCallback((incoming: Project[]) => {
+    if (!incoming.length) return
+    setProjects((prev) => [...incoming, ...prev])
+    setActiveId(incoming[0]!.id)
+  }, [])
+
   const value = useMemo(
     () => ({
       projects,
@@ -90,6 +97,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
       updateProject,
       deleteProject,
       setStep,
+      importProjects,
     }),
     [
       projects,
@@ -100,6 +108,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
       updateProject,
       deleteProject,
       setStep,
+      importProjects,
     ],
   )
 

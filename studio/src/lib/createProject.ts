@@ -158,29 +158,43 @@ export function normalizeProject(raw: Project): Project {
 
 export function applySiteTypeDefaults(project: Project, siteType: SiteType): Project {
   const enabled = new Set(SITE_TYPE_MODULE_HINTS[siteType] ?? SITE_TYPE_MODULE_HINTS.other)
-  const moduleSchema = DEFAULT_MODULE_SCHEMA.map((m) => ({
-    id: uid('mod'),
-    key: m.key,
-    title: m.title,
-    enabled: enabled.has(m.key),
-    notes: '',
-    imagery: '',
-  }))
+  const prevByKey = new Map(project.moduleSchema.map((m) => [m.key, m]))
+  const prevContent = new Map(project.contentModules.map((c) => [c.key, c]))
+
+  const moduleSchema = DEFAULT_MODULE_SCHEMA.map((m) => {
+    const prev = prevByKey.get(m.key)
+    return {
+      id: prev?.id ?? uid('mod'),
+      key: m.key,
+      title: m.title,
+      enabled: enabled.has(m.key),
+      notes: prev?.notes ?? '',
+      imagery: prev?.imagery ?? '',
+    }
+  })
 
   const contentModules = moduleSchema
     .filter((m) => m.enabled)
     .map((m) => {
+      const prev = prevContent.get(m.key)
       const tpl = CONTENT_TEMPLATES[m.key]
       return {
-        id: uid('cnt'),
+        id: prev?.id ?? uid('cnt'),
         key: m.key,
-        title: tpl?.title ?? m.title,
-        body: '',
-        cta: tpl?.cta ?? '',
+        title: prev?.title || tpl?.title || m.title,
+        body: prev?.body ?? '',
+        cta: prev?.cta ?? tpl?.cta ?? '',
       }
     })
 
   return { ...project, siteType, moduleSchema, contentModules }
+}
+
+/** True if changing site type would discard filled module notes/content */
+export function siteTypeChangeWouldLoseContent(project: Project): boolean {
+  const hasNotes = project.moduleSchema.some((m) => m.notes?.trim() || m.imagery?.trim())
+  const hasBodies = project.contentModules.some((c) => c.body?.trim())
+  return hasNotes || hasBodies
 }
 
 export function syncLayoutsForTargets(project: Project): Project {

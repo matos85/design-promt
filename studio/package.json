@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node scripts/smoke.mjs",
+    "test:prompts": "node scripts/prompt-quality-smoke.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

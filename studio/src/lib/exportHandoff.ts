@@ -156,5 +156,6 @@ export function downloadText(filename: string, content: string, mime = 'text/pla
   a.href = url
   a.download = filename
   a.click()
-  URL.revokeObjectURL(url)
+  // Defer revoke: some browsers cancel the download if URL is revoked in the same tick
+  window.setTimeout(() => URL.revokeObjectURL(url), 1500)
 }
