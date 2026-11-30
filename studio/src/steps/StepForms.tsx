@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { CONTENT_TEMPLATES } from '../data/modules'
 import { AWARD_PRECEDENTS, DEFAULT_AWARD_PRECEDENT_IDS } from '../data/awardPrecedents'
 import {
@@ -11,11 +11,12 @@ import {
 } from '../lib/createProject'
 import { emptyEnabledModules } from '../lib/contentGaps'
 import { useToast } from '../components/Toast'
-import { downloadText, exportHandoffMarkdown, exportProjectJson } from '../lib/exportHandoff'
+import { OpenProjectButton } from '../components/ProjectFilePicker'
+import { downloadText, exportHandoffMarkdown } from '../lib/exportHandoff'
 import { uid } from '../lib/id'
 import { buildPromptPack, type PromptMode } from '../lib/prompts'
 import { promptReadiness, readinessIssueStepId } from '../lib/promptReadiness'
-import { parseProjectsFromFile } from '../lib/storage'
+import { exportProjectFile, projectFileName } from '../lib/projectTransfer'
 import { useProject } from '../state/ProjectContext'
 import {
   ALL_TARGETS,
@@ -1605,7 +1606,7 @@ function CraftTierToggle() {
   if (!project) return null
   return (
     <SelectField
-      label="Craft tier"
+      label="Уровень качества"
       value={project.craftTier}
       onChange={(e) => {
         const craftTier = e.target.value as CraftTier
@@ -1619,8 +1620,8 @@ function CraftTierToggle() {
         }))
       }}
     >
-      <option value="award-2026">Award 2026 — гарантия craft (DesignRush bar, без обхода гейтов)</option>
-      <option value="conversion">Conversion — без гарантии (можно ASSUMPTION / skip visual)</option>
+      <option value="award-2026">Высокое качество (рекомендуется)</option>
+      <option value="conversion">Базовый продающий лендинг</option>
     </SelectField>
   )
 }
@@ -1814,9 +1815,8 @@ function FinalCheckStep() {
 }
 
 function HandoffStep() {
-  const { project, updateProject, importProjects } = useProject()
+  const { project, updateProject } = useProject()
   const { flash } = useToast()
-  const fileRef = useRef<HTMLInputElement>(null)
   if (!project) return null
   const md = useMemo(() => exportHandoffMarkdown(project), [project])
   const gaps = emptyEnabledModules(project)
@@ -1827,67 +1827,39 @@ function HandoffStep() {
           Перед экспортом желательно заполнить контент: {gaps.join(', ')}
         </div>
       )}
+      <p className="muted">
+        Чтобы передать проект коллеге: сохраните файл проекта и отправьте его. Коллега откроет
+        файл в своей копии студии и сможет продолжить редактирование.
+      </p>
       <TextArea
         label="Заметки для разработчика / конструктора"
         value={project.handoffNotes}
         onChange={(e) => updateProject((p) => ({ ...p, handoffNotes: e.target.value }))}
         placeholder="Приоритеты, исключения, доступы, что не трогать…"
       />
-      <div className="row" style={{ margin: '12px 0' }}>
+      <div className="row" style={{ margin: '12px 0', flexWrap: 'wrap', gap: 8 }}>
         <IconButton
-          label="Скачать Markdown"
+          label="Сохранить проект в файл"
           icon={<IconDownload />}
           tone="primary"
           variant="text"
           onClick={() => {
-            downloadText(`${project.meta.name || 'project'}-handoff.md`, md, 'text/markdown')
+            downloadText(projectFileName(project), exportProjectFile(project), 'application/json')
             updateProject((p) => ({
               ...p,
               stepStatus: { ...p.stepStatus, handoff: 'done' },
             }))
-            flash('Markdown скачан · handoff отмечен')
+            flash('Файл проекта сохранён — можно передать коллеге')
           }}
         />
+        <OpenProjectButton />
         <IconButton
-          label="Скачать JSON"
+          label="Скачать Markdown-спеку"
           icon={<IconDownload />}
           variant="text"
           onClick={() => {
-            downloadText(
-              `${project.meta.name || 'project'}.json`,
-              exportProjectJson(project),
-              'application/json',
-            )
-            flash('JSON скачан')
-          }}
-        />
-        <IconButton
-          label="Импорт JSON"
-          icon={<IconDownload />}
-          variant="text"
-          onClick={() => fileRef.current?.click()}
-        />
-        <input
-          ref={fileRef}
-          type="file"
-          accept="application/json,.json"
-          hidden
-          onChange={(e) => {
-            const file = e.target.files?.[0]
-            if (!file) return
-            void parseProjectsFromFile(file)
-              .then((list) => {
-                if (!list.length) {
-                  flash('В файле нет проектов')
-                  return
-                }
-                importProjects(list)
-                flash(`Импортировано: ${list.length}`)
-              })
-              .catch(() => flash('Не удалось прочитать JSON'))
-              .finally(() => {
-                if (fileRef.current) fileRef.current.value = ''
-              })
+            downloadText(`${project.meta.name || 'project'}-handoff.md`, md, 'text/markdown')
+            flash('Markdown скачан')
           }}
         />
       </div>
@@ -1928,8 +1900,8 @@ function PromptsStep() {
   )
   const packAvailable = pack.filter((x) => !blockedPack.includes(x))
   const packBlockReason = readinessBlocksCode
-    ? `${readiness.critical.length} критических пробелов в брифе`
-    : 'visual-first gate: скопируйте хотя бы один visual-промпт'
+    ? `не заполнены ${readiness.critical.length} обязательных пунктов брифа`
+    : 'сначала скопируйте визуальный промпт'
 
   const markCopied = (id: string, stage?: string | string[]) => {
     setCopied(id)
@@ -1946,43 +1918,41 @@ function PromptsStep() {
   const copyItem = async (item: (typeof pack)[0]) => {
     if ((item.stage === 'code' || item.stage === 'fix') && codeBlocked) {
       if (readinessBlocksCode) {
-        flash('Сначала закройте critical readiness или включите ASSUMPTION')
+        flash('Сначала закройте обязательные пункты брифа (список выше)')
       } else {
-        flash('Сначала скопируйте visual (или снимите visual-first gate)')
+        flash('Сначала скопируйте визуальный промпт')
       }
       return
     }
     await navigator.clipboard.writeText(item.body)
     markCopied(item.id, item.stage)
-    flash('Промпт в буфере')
+    flash('Скопировано в буфер')
   }
 
-  const pipelineHint = [
-    { stage: 'system', label: '1. System' },
-    { stage: 'visual', label: '2. Visual' },
-    { stage: 'code', label: '3. Code' },
-    { stage: 'a11y', label: '4. A11y' },
-    { stage: 'fix', label: '5. Fix' },
+  const stageHint = [
+    { stage: 'system', label: '1. Система' },
+    { stage: 'visual', label: '2. Визуал' },
+    { stage: 'code', label: '3. Код' },
+    { stage: 'a11y', label: '4. Проверка' },
+    { stage: 'fix', label: '5. Правки' },
   ]
 
   return (
     <StepShell finishMode>
       <p className="muted">
-        Pipeline: <strong>system → visual → code → a11y → fix</strong>. Award 2026 (по умолчанию)
-        блокирует code без готового brief + visual; в промпте — GUARANTEE LOOP (screenshot → score →
-        rewrite до ≥16/20).
+        Копируйте промпты по порядку и передавайте их в нейросеть. Сначала визуал — затем код.
       </p>
       {locked && (
         <div className="callout" style={{ marginBottom: 12 }}>
-          <strong>Гарантия Award 2026 включена</strong>
+          <strong>Режим высокого качества</strong>
           <p className="muted" style={{ marginTop: 6 }}>
-            Обход readiness и visual-first отключён. Заполните hero (atmosphere, type, motion,
-            proof, composition, theme) и утвердите wireframe — иначе code не скопируется.
+            Заполните первый экран и утвердите структуру страниц — иначе промпт для кода будет
+            недоступен.
           </p>
         </div>
       )}
       <div className="row" style={{ flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-        {pipelineHint.map((s) => (
+        {stageHint.map((s) => (
           <span
             key={s.stage}
             className={`chip${copiedStages.has(s.stage) ? ' active' : ''}`}
@@ -1995,16 +1965,16 @@ function PromptsStep() {
       </div>
       {readiness.issues.length > 0 && (
         <div className="callout warn">
-          <strong>Prompt readiness</strong>
+          <strong>Что ещё заполнить</strong>
           {!readiness.heroReady && (
             <p className="muted" style={{ marginTop: 6 }}>
-              Hero brief неполный — code/visual будут слабее (нужны H1, CTA, art direction).
+              Первый экран неполный — нужны заголовок, кнопка и арт-направление.
             </p>
           )}
           <ul style={{ margin: '8px 0 0', paddingLeft: 18 }}>
             {readiness.issues.map((i) => (
               <li key={i.id}>
-                [{i.severity}]{' '}
+                {i.severity === 'critical' ? 'Обязательно: ' : 'Желательно: '}
                 <button
                   type="button"
                   className="btn ghost"
@@ -2024,21 +1994,21 @@ function PromptsStep() {
                 checked={allowAssumption}
                 onChange={(e) => setAllowAssumption(e.target.checked)}
               />
-              <span>Allow ASSUMPTION — копировать code/fix несмотря на critical gaps</span>
+              <span>Всё равно копировать код (пробелы в брифе допустимы)</span>
             </label>
           )}
           {!readiness.ok && locked && (
             <p className="muted" style={{ marginTop: 10 }}>
-              Award 2026: ASSUMPTION-обход недоступен — закройте critical пункты выше.
+              В этом режиме сначала закройте обязательные пункты выше.
             </p>
           )}
         </div>
       )}
       {visualBlocksCode && (
         <div className="callout warn">
-          <strong>Visual-first gate</strong>
+          <strong>Сначала визуал</strong>
           <p className="muted" style={{ marginTop: 6 }}>
-            Скопируйте хотя бы один visual-промпт, прежде чем копировать code/fix.
+            Скопируйте визуальный промпт, прежде чем копировать код.
           </p>
           <div className="row" style={{ marginTop: 8, flexWrap: 'wrap', gap: 8 }}>
             {pack
@@ -2061,13 +2031,8 @@ function PromptsStep() {
                 checked={skipVisualGate}
                 onChange={(e) => setSkipVisualGate(e.target.checked)}
               />
-              <span>Пропустить gate (только если visual уже прогнан во внешней модели)</span>
+              <span>Визуал уже готов — разрешить копирование кода</span>
             </label>
-          )}
-          {locked && (
-            <p className="muted" style={{ marginTop: 8 }}>
-              Award 2026: skip visual запрещён.
-            </p>
           )}
         </div>
       )}
@@ -2077,14 +2042,14 @@ function PromptsStep() {
           value={mode}
           onChange={(e) => setMode(e.target.value as PromptMode)}
         >
-          <option value="all-targets-separate">Pipeline: visual по каждому target</option>
-          <option value="single-target">Один target</option>
-          <option value="combo-responsive">Combo visual на все targets</option>
+          <option value="all-targets-separate">Визуал отдельно для каждого экрана</option>
+          <option value="single-target">Один экран</option>
+          <option value="combo-responsive">Общий визуал для всех экранов</option>
         </SelectField>
         <CraftTierToggle />
         {mode === 'single-target' && (
           <SelectField
-            label="Target"
+            label="Экран"
             value={activeSingle}
             onChange={(e) => setSingle(e.target.value as TargetId)}
           >
@@ -2100,15 +2065,15 @@ function PromptsStep() {
         <IconButton
           label={
             blockedPack.length
-              ? `Копировать пачку (${packAvailable.length} из ${pack.length} — код заблокирован)`
-              : 'Копировать всю пачку'
+              ? `Копировать доступное (${packAvailable.length} из ${pack.length})`
+              : 'Копировать все промпты'
           }
           icon={<IconCopy />}
           tone="accent"
           variant="text"
           onClick={async () => {
             if (!packAvailable.length) {
-              flash(`Нечего копировать: ${packBlockReason}`)
+              flash(`Пока нечего копировать: ${packBlockReason}`)
               return
             }
             const all = packAvailable
@@ -2121,10 +2086,10 @@ function PromptsStep() {
             markCopied('all', stages)
             if (blockedPack.length) {
               flash(
-                `Скопировано ${packAvailable.length} из ${pack.length}. Код и fix не скопированы: ${packBlockReason}`,
+                `Скопировано ${packAvailable.length} из ${pack.length}. Код пока недоступен: ${packBlockReason}`,
               )
             } else {
-              flash('Промпт в буфере')
+              flash('Скопировано в буфер')
             }
           }}
         />

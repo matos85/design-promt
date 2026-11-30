@@ -32,7 +32,7 @@ export function promptReadiness(project: Project): PromptReadiness {
     issues.push({
       id: `empty-module:${g}`,
       severity: 'critical',
-      message: `Пустой контент модуля «${g}» — в промпте будет MISSING / ASSUMPTION`,
+      message: `Пустой контент модуля «${g}»`,
     })
   }
 
@@ -136,12 +136,12 @@ export function promptReadiness(project: Project): PromptReadiness {
 
   if (award) {
     const awardFields: [keyof NonNullable<typeof hero>, string][] = [
-      ['atmosphere', 'Award 2026: опишите атмосферу hero — материалы и свет'],
-      ['typeTreatment', 'Award 2026: задайте поведение display-типографики (размер/трекинг/кроп)'],
-      ['signatureMotion', 'Award 2026: нужен signature motion, доказывающий оффер'],
-      ['proofDetail', 'Award 2026: доказательство в визуале (readouts / подписи на объекте)'],
-      ['composition', 'Award 2026: выберите композицию hero (floating-object / type-poster / …)'],
-      ['themeCommitment', 'Award 2026: зафиксируйте тему (dark / light / flip)'],
+      ['atmosphere', 'Опишите атмосферу первого экрана — материалы и свет'],
+      ['typeTreatment', 'Задайте крупную типографику (размер, плотность, пересечение с объектом)'],
+      ['signatureMotion', 'Опишите фирменное движение, которое доказывает оффер'],
+      ['proofDetail', 'Добавьте доказательство на визуале (подписи / цифры на объекте)'],
+      ['composition', 'Выберите композицию первого экрана'],
+      ['themeCommitment', 'Зафиксируйте тему оформления (тёмная / светлая / смена)'],
     ]
     for (const [key, message] of awardFields) {
       if (!String(hero?.[key] ?? '').trim()) {
@@ -153,14 +153,14 @@ export function promptReadiness(project: Project): PromptReadiness {
         id: 'award-motion-constraint',
         severity: 'warn',
         message:
-          'Award 2026: в ограничениях «без анимации» — промпт трактует как «без тяжёлых библиотек», лёгкие C6-motion остаются',
+          'В ограничениях «без анимации»: лёгкие движения интерфейса всё равно допустимы',
       })
     }
     if (!project.awardPrecedents?.length) {
       issues.push({
         id: 'award-precedents',
         severity: 'critical',
-        message: 'Award 2026: выберите ≥1 precedent из галереи (Alethia / Voltpile / …)',
+        message: 'Выберите хотя бы один визуальный референс в галерее',
       })
     }
     const placeholders = project.samples.filter(
@@ -170,7 +170,7 @@ export function promptReadiness(project: Project): PromptReadiness {
       issues.push({
         id: 'award-sample-placeholders',
         severity: 'warn',
-        message: `Award 2026: ${placeholders.length} образца с example.com без «что украсть» — в PRECEDENT MAP пойдёт только галерея`,
+        message: `У ${placeholders.length} образцов-заглушек нет пометки «что взять» — уточните или удалите`,
       })
     }
   }

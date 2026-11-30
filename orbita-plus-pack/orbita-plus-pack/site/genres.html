@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жанры — научная фантастика, киберпанк, космоопера | ОРБИТА+</title>
+<meta name="description" content="Шесть жанровых подборок ОРБИТА+: научная фантастика, киберпанк, постапокалипсис, космоопера, хоррор и фантастические сериалы.">
+<meta name="theme-color" content="#030407">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="header__logo" href="index.html" aria-label="ОРБИТА+ — на главную">
+      <svg class="header__glyph" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <ellipse cx="20" cy="20" rx="18" ry="6.6" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7" transform="rotate(-28 20 20)"/>
+        <path d="M17 14h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="currentColor"/>
+      </svg>
+      <span class="header__word">ОРБИТА+</span>
+    </a>
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a class="header__link" href="catalog.html">Каталог</a>
+      <a class="header__link" href="genres.html" aria-current="page">Жанры</a>
+      <a class="header__link" href="subscription.html">Подписка</a>
+      <a class="header__link" href="about.html">О сервисе</a>
+      <span class="header__price">от <b>299 ₽</b>/мес · 7 дней бесплатно</span>
+    </nav>
+    <div class="header__actions">
+      <button class="icon-btn" type="button" aria-label="Поиск по каталогу">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Личный кабинет">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.4-3.7 4-5.5 7.5-5.5S18.1 16.3 19.5 20"/></svg>
+      </button>
+      <a class="btn header__cta" href="index.html#trial">Смотреть бесплатно</a>
+      <button class="icon-btn burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Меню сайта" hidden>
+  <a class="nav-overlay__link" href="catalog.html">Каталог</a>
+  <a class="nav-overlay__link" href="genres.html">Жанры</a>
+  <a class="nav-overlay__link" href="subscription.html">Подписка</a>
+  <a class="nav-overlay__link" href="about.html">О сервисе</a>
+  <div class="nav-overlay__meta">
+    <a href="tel:+74951204590">+7 495 120-45-90</a>
+    <a href="mailto:hello@orbita-plus.ru">hello@orbita-plus.ru</a>
+    <a href="https://t.me/orbita_plus" rel="noopener">t.me/orbita_plus</a>
+    <a href="#profile">Личный кабинет</a>
+  </div>
+</div>
+
+<main id="main">
+  <!-- precedent: Netflix Discover (крупные кадры, один ряд — одна мысль) -->
+  <section class="section section--ground section--tight" style="padding-top:calc(var(--header-h) + 40px);padding-bottom:var(--s-6)" aria-labelledby="g-title">
+    <div class="wrap">
+      <p class="mono">Жанры · 6 подборок</p>
+      <h1 class="display" id="g-title" style="font-size:clamp(38px,6vw,92px);margin-top:16px;max-width:16ch">Шесть способов уехать с этой планеты</h1>
+      <p style="margin-top:24px;color:var(--text-2);max-width:52ch">Каждая плитка — отфильтрованный каталог. Один тариф, один вход, 500+ тайтлов.</p>
+    </div>
+  </section>
+
+  <section class="section section--ground section--tight" aria-label="Жанровые подборки">
+    <div class="wrap">
+      <div class="genres-grid">
+        <a class="genre-tile" href="catalog.html?genre=sci-fi">
+          <img src="assets/img/poster-01.webp" width="660" height="990" loading="lazy" alt="Кадр жанровой плитки «Научная фантастика»">
+          <span class="genre-tile__label"><b>Научная фантастика</b><span>142 тайтла</span></span>
+        </a>
+        <a class="genre-tile" href="catalog.html?genre=cyberpunk">
+          <img src="assets/img/poster-02.webp" width="660" height="990" loading="lazy" alt="Кадр жанровой плитки «Киберпанк»">
+          <span class="genre-tile__label"><b>Киберпанк</b><span>86 тайтлов</span></span>
+        </a>
+        <a class="genre-tile" href="catalog.html?genre=postapocalypse">
+          <img src="assets/img/poster-03.webp" width="660" height="990" loading="lazy" alt="Кадр жанровой плитки «Постапокалипсис»">
+          <span class="genre-tile__label"><b>Постапокалипсис</b><span>74 тайтла</span></span>
+        </a>
+        <a class="genre-tile" href="catalog.html?genre=space">
+          <img src="assets/img/poster-04.webp" width="660" height="990" loading="lazy" alt="Кадр жанровой плитки «Космоопера»">
+          <span class="genre-tile__label"><b>Космоопера</b><span>61 тайтл</span></span>
+        </a>
+        <a class="genre-tile" href="catalog.html?genre=series">
+          <img src="assets/img/poster-05.webp" width="660" height="990" loading="lazy" alt="Кадр жанровой плитки «Фантастические сериалы»">
+          <span class="genre-tile__label"><b>Сериалы</b><span>112 сериалов</span></span>
+        </a>
+        <a class="genre-tile" href="catalog.html?genre=short">
+          <img src="assets/img/poster-06.webp" width="660" height="990" loading="lazy" alt="Кадр жанровой плитки «Короткие фильмы до 100 минут»">
+          <span class="genre-tile__label"><b>До 100 минут</b><span>37 фильмов</span></span>
+        </a>
+      </div>
+
+      <p class="pricing__foot"><a class="btn btn--lg" href="index.html#trial">Смотреть бесплатно 7 дней</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <span class="display" style="font-size:20px;letter-spacing:-.02em">ОРБИТА+</span>
+        <p>ОРБИТА+ — стриминг фантастического кино. 500+ фильмов и сериалов в 4K HDR без рекламы.</p>
+      </div>
+      <div class="footer__col"><h3>Навигация</h3><ul>
+        <li><a href="catalog.html">Каталог</a></li><li><a href="genres.html">Жанры</a></li>
+        <li><a href="subscription.html">Подписка</a></li><li><a href="about.html">О сервисе</a></li></ul></div>
+      <div class="footer__col"><h3>Подписка</h3><ul>
+        <li><a href="subscription.html#plans">Тарифы</a></li><li><a href="index.html#trial">Пробные 7 дней</a></li>
+        <li><a href="index.html#pricing">Что входит</a></li></ul></div>
+      <div class="footer__col"><h3>Помощь</h3><ul>
+        <li><a href="mailto:hello@orbita-plus.ru">Поддержка</a></li><li><a href="tel:+74951204590">+7 495 120-45-90</a></li>
+        <li><a href="index.html#contacts-title">Офис</a></li></ul></div>
+    </div>
+    <div class="footer__legal">
+      <p>ООО «Орбита Плюс» · ИНН 7701234567 · ОГРН 1177700000000</p>
+      <p>© 2026 ОРБИТА+. Все фильмы — лицензионные.</p>
+    </div>
+  </div>
+  <div class="footer__marquee" aria-hidden="true">
+    <div class="marquee-track"><span>ОРБИТА+</span><span>ОРБИТА+</span><span>ОРБИТА+</span><span>ОРБИТА+</span></div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky-cta"><a class="btn" href="index.html#trial">Смотреть бесплатно 7 дней</a></div>
+<script src="js/site.js" defer></script>
+</body>
+</html>

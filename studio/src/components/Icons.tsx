@@ -224,3 +224,114 @@ export function IconSearch(p: IconProps) {
     </Svg>
   )
 }
+
+export function IconHelp(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.75" />
+      <path
+        d="M9.6 9.2a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2.1M12 17h.01"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  )
+}
+
+export function IconBook(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path
+        d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5V5.5Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+      <path d="M5 21.5A2.5 2.5 0 0 1 7.5 19H19" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    </Svg>
+  )
+}
+
+export function IconLayers(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path
+        d="m12 4 8 4-8 4-8-4 8-4Zm-8 8 8 4 8-4M4 16l8 4 8-4"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  )
+}
+
+export function IconSpark(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path
+        d="M12 3.5 13.6 9l5.4.4-4.2 3.5 1.3 5.3L12 15.5 6.9 18.2l1.3-5.3L4 9.4 9.4 9 12 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  )
+}
+
+export function IconKeyboard(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="3" y="7" width="18" height="11" rx="2" stroke="currentColor" strokeWidth="1.75" />
+      <path
+        d="M7 11h.01M11 11h.01M15 11h.01M7 14.5h10"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </Svg>
+  )
+}
+
+export function IconUpload(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path
+        d="M12 16V5M8 8l4-4 4 4M5 19h14"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  )
+}
+
+export function IconShield(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path
+        d="M12 3.5 19 6.5v5.2c0 4.3-2.9 7.3-7 8.8-4.1-1.5-7-4.5-7-8.8V6.5L12 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+      <path d="m9.5 12 1.8 1.8 3.7-3.8" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  )
+}
+
+export function IconList(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <path
+        d="M9 7h11M9 12h11M9 17h11M5 7h.01M5 12h.01M5 17h.01"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+    </Svg>
+  )
+}

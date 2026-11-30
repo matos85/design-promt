@@ -1,9 +1,11 @@
 import { STEPS } from '../data/steps'
 import type { Project } from '../types/project'
 import { TARGET_LABELS } from '../types/project'
+import { exportProjectFile } from './projectTransfer'
 
+/** Full project file for sharing between studio copies */
 export function exportProjectJson(project: Project): string {
-  return JSON.stringify(project, null, 2)
+  return exportProjectFile(project)
 }
 
 export function exportHandoffMarkdown(project: Project): string {
@@ -42,7 +44,9 @@ export function exportHandoffMarkdown(project: Project): string {
   lines.push(`- Visual: ${h?.visualType || '—'}`)
   lines.push(`- Art direction: ${h?.artDirectionKeywords || '—'}`)
   lines.push(`- Forbidden: ${h?.forbiddenInHero || '—'}`)
-  lines.push(`- Craft tier: ${p.craftTier === 'award-2026' ? 'Award 2026' : 'Conversion'}`)
+  lines.push(
+    `- Уровень качества: ${p.craftTier === 'award-2026' ? 'высокий' : 'базовый'}`,
+  )
   if (p.craftTier === 'award-2026') {
     lines.push(`- Composition: ${h?.composition || 'авто'} · theme: ${h?.themeCommitment || 'авто (dark)'}`)
     lines.push(`- Atmosphere: ${h?.atmosphere || '—'}`)

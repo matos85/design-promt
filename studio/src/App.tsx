@@ -1,19 +1,32 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { ConfirmDangerButton } from './components/ConfirmDangerButton'
 import { IconButton } from './components/IconButton'
-import { IconDownload, IconFocus, IconHome, IconMenu, IconOpen, IconPlus } from './components/Icons'
+import {
+  IconDownload,
+  IconFocus,
+  IconHelp,
+  IconHome,
+  IconMenu,
+  IconOpen,
+  IconPlus,
+} from './components/Icons'
+import { OpenProjectButton, ProjectDropZone } from './components/ProjectFilePicker'
 import { PhaseBreadcrumbs } from './components/PhaseBreadcrumbs'
 import { Sidebar } from './components/Sidebar'
 import { ThemeToggle } from './components/ThemeToggle'
 import { ToastProvider, useToast } from './components/Toast'
 import { STEPS } from './data/steps'
 import { useStudioHotkeys } from './hooks/useStudioHotkeys'
-import { parseProjectsFromFile } from './lib/storage'
+import { downloadText } from './lib/exportHandoff'
+import { exportProjectFile, projectFileName } from './lib/projectTransfer'
+import { HelpPages } from './pages/HelpPages'
 import { ProjectProvider, useProject } from './state/ProjectContext'
 import { ThemeProvider } from './state/ThemeContext'
 import { CurrentStepForm } from './steps/StepForms'
 
 const FOCUS_KEY = 'dms.focusMode.v1'
+
+type AppScreen = 'list' | 'help' | 'studio'
 
 function Progress() {
   const { project } = useProject()
@@ -34,39 +47,37 @@ function Progress() {
   )
 }
 
-function ProjectList() {
-  const { projects, createNew, selectProject, deleteProject, importProjects } = useProject()
+function SaveProjectButton({ variant = 'icon' as const }) {
+  const { project } = useProject()
   const { flash } = useToast()
-  const fileRef = useRef<HTMLInputElement>(null)
+  if (!project) return null
+  return (
+    <IconButton
+      label="Сохранить проект в файл"
+      icon={<IconDownload />}
+      variant={variant}
+      onClick={() => {
+        downloadText(projectFileName(project), exportProjectFile(project), 'application/json')
+        flash('Файл проекта сохранён — можно передать коллеге')
+      }}
+    />
+  )
+}
 
-  const onImportFile = async (file: File | null) => {
-    if (!file) return
-    try {
-      const list = await parseProjectsFromFile(file)
-      if (!list.length) {
-        flash('В файле нет проектов')
-        return
-      }
-      importProjects(list)
-      flash(
-        list.length === 1
-          ? `Импортирован проект «${list[0]!.meta.name || 'без названия'}»`
-          : `Импортировано проектов: ${list.length}`,
-      )
-    } catch {
-      flash('Не удалось прочитать JSON — проверьте файл экспорта студии')
-    } finally {
-      if (fileRef.current) fileRef.current.value = ''
-    }
-  }
+function ProjectList({ onOpenHelp }: { onOpenHelp: () => void }) {
+  const { projects, createNew, selectProject, deleteProject } = useProject()
 
   return (
     <div className="empty-state">
-      <ThemeToggle className="theme-toggle-float" />
+      <div className="empty-state__actions">
+        <IconButton label="Справка" icon={<IconHelp />} variant="text" onClick={onOpenHelp} />
+        <ThemeToggle />
+      </div>
       <div className="panel">
         <h1>Design Method Studio</h1>
         <p className="muted">
-          Пошаговый инструмент: от цели и targets до дизайн-пакета и промптов для нейросети.
+          Пошаговый инструмент: от цели сайта до готовых заданий для нейросети. Можно передать
+          проект коллеге файлом и продолжить работу у него.
         </p>
         <div className="row" style={{ justifyContent: 'center', flexWrap: 'wrap', gap: 8 }}>
           <IconButton
@@ -76,20 +87,10 @@ function ProjectList() {
             variant="text"
             onClick={createNew}
           />
-          <IconButton
-            label="Импорт JSON"
-            icon={<IconDownload />}
-            variant="text"
-            onClick={() => fileRef.current?.click()}
-          />
-          <input
-            ref={fileRef}
-            type="file"
-            accept="application/json,.json"
-            hidden
-            onChange={(e) => void onImportFile(e.target.files?.[0] ?? null)}
-          />
+          <OpenProjectButton />
+          <IconButton label="Справка" icon={<IconHelp />} variant="text" onClick={onOpenHelp} />
         </div>
+        <ProjectDropZone />
         {projects.length > 0 && (
           <div style={{ marginTop: 24, textAlign: 'left' }}>
             <h3>Сохранённые</h3>
@@ -122,7 +123,7 @@ function ProjectList() {
   )
 }
 
-function StudioWorkspace() {
+function StudioWorkspace({ onOpenHelp }: { onOpenHelp: () => void }) {
   const { project, createNew, clearActive } = useProject()
   const { flash } = useToast()
   const [navOpen, setNavOpen] = useState(false)
@@ -190,6 +191,9 @@ function StudioWorkspace() {
           </div>
           <div className="row topbar-actions">
             <Progress />
+            <SaveProjectButton />
+            <OpenProjectButton variant="icon" label="Открыть файл проекта" />
+            <IconButton label="Справка" icon={<IconHelp />} onClick={onOpenHelp} />
             <IconButton
               label={focusMode ? 'Выйти из фокуса' : 'Режим фокуса'}
               icon={<IconFocus />}
@@ -215,7 +219,27 @@ function StudioWorkspace() {
 
 function AppInner() {
   const { project } = useProject()
-  return project ? <StudioWorkspace /> : <ProjectList />
+  const [screen, setScreen] = useState<AppScreen>('list')
+  const [helpFrom, setHelpFrom] = useState<AppScreen>('list')
+
+  const effective: AppScreen = screen === 'help' ? 'help' : project ? 'studio' : 'list'
+
+  const openHelp = () => {
+    setHelpFrom(project ? 'studio' : 'list')
+    setScreen('help')
+  }
+
+  const closeHelp = () => {
+    setScreen(helpFrom === 'studio' && project ? 'studio' : 'list')
+  }
+
+  if (effective === 'help') {
+    return <HelpPages onBack={closeHelp} />
+  }
+  if (effective === 'studio') {
+    return <StudioWorkspace onOpenHelp={openHelp} />
+  }
+  return <ProjectList onOpenHelp={openHelp} />
 }
 
 export default function App() {

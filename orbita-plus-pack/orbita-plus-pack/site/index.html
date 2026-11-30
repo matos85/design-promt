@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ОРБИТА+ — фантастические фильмы и сериалы в 4K HDR. Первые 7 дней бесплатно</title>
+<meta name="description" content="Одна подписка — 500+ фантастических фильмов и сериалов в 4K HDR без рекламы. Первые 7 дней бесплатно, карта не нужна.">
+<meta name="theme-color" content="#030407">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+
+<!-- ============================================================
+     HEADER — nav as brand: ≤4 mono-ссылки + price-anchor + 1 accent CTA
+     precedent: Shaga Odyssey (price в навигации, один акцентный ринг)
+     ============================================================ -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="header__logo" href="index.html" aria-label="ОРБИТА+ — на главную">
+      <!-- лого-глиф: знак «+» и орбита в одном знаке -->
+      <svg class="header__glyph" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <ellipse cx="20" cy="20" rx="18" ry="6.6" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7" transform="rotate(-28 20 20)"/>
+        <path d="M17 14h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="currentColor"/>
+      </svg>
+      <span class="header__word">ОРБИТА+</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Основная навигация">
+      <a class="header__link" href="catalog.html">Каталог</a>
+      <a class="header__link" href="genres.html">Жанры</a>
+      <a class="header__link" href="subscription.html">Подписка</a>
+      <a class="header__link" href="about.html">О сервисе</a>
+      <span class="header__price">от <b>299 ₽</b>/мес · 7 дней бесплатно</span>
+    </nav>
+
+    <div class="header__actions">
+      <button class="icon-btn" type="button" aria-label="Поиск по каталогу">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Личный кабинет">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.4-3.7 4-5.5 7.5-5.5S18.1 16.3 19.5 20"/></svg>
+      </button>
+      <a class="btn header__cta" href="#trial">Смотреть бесплатно</a>
+      <button class="icon-btn burger" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- мобильное меню — полноэкранный оверлей -->
+<div class="nav-overlay" id="nav-overlay" role="dialog" aria-modal="true" aria-label="Меню сайта" hidden>
+  <a class="nav-overlay__link" href="catalog.html">Каталог</a>
+  <a class="nav-overlay__link" href="genres.html">Жанры</a>
+  <a class="nav-overlay__link" href="subscription.html">Подписка</a>
+  <a class="nav-overlay__link" href="about.html">О сервисе</a>
+  <div class="nav-overlay__meta">
+    <a href="tel:+74951204590">+7 495 120-45-90</a>
+    <a href="mailto:hello@orbita-plus.ru">hello@orbita-plus.ru</a>
+    <a href="https://t.me/orbita_plus" rel="noopener">t.me/orbita_plus</a>
+    <a href="#profile">Личный кабинет</a>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============================================================
+     01 · HERO — full-bleed cinematic scene, floating-object
+     precedent: Alethia (один объект в пустоте, hairline-выноски, моно-данные)
+     ============================================================ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__ground" aria-hidden="true"></div>
+
+  <!-- визуальная колонка сцены: объект + спутники на разной глубине -->
+  <div class="hero__visual" aria-hidden="true">
+    <img class="hero__subject" src="assets/img/hero-orbita.webp" alt="" width="900" height="1125" fetchpriority="high">
+    <div class="hero__satellites">
+      <span class="hero__sat hero__sat--a"></span>
+      <span class="hero__sat hero__sat--b"></span>
+      <span class="hero__sat hero__sat--c"></span>
+    </div>
+  </div>
+
+  <!-- mono-выноски, прибитые к объекту: технические readout-ы -->
+  <div class="hero__readouts" aria-hidden="true">
+    <div class="callout callout--a">
+      <span class="callout__dot"></span><span class="callout__line"></span>
+      <span class="callout__label">4K HDR · Dolby Vision · 2026</span>
+    </div>
+    <div class="callout callout--b">
+      <span class="callout__dot"></span><span class="callout__line"></span>
+      <span class="callout__label">Битрейт 42 Мбит/с</span>
+    </div>
+    <div class="callout callout--c">
+      <span class="callout__dot"></span><span class="callout__line"></span>
+      <span class="callout__label">Каталог 512 тайтлов</span>
+    </div>
+  </div>
+
+  <div class="hero__inner">
+    <!-- словомарк — постерный размер (14vw), второй display-блок ≤⅓ -->
+    <p class="hero__wordmark" aria-label="ОРБИТА плюс">ОРБИТА+</p>
+    <h1 class="hero__h1" id="hero-title">Фантастика, которую ты ещё не видел</h1>
+    <p class="hero__support">500+ фильмов и сериалов в 4K&nbsp;HDR. Без рекламы. Первые 7 дней — бесплатно.</p>
+    <p class="hero__cta"><a class="btn btn--lg" href="#trial">Смотреть бесплатно 7 дней</a></p>
+    <p class="hero__note mono">Карта не нужна · Отмена в один клик</p>
+  </div>
+
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="hero__vignette" aria-hidden="true"></div>
+</section>
+
+<!-- ============================================================
+     02 · ПРЕИМУЩЕСТВА — asymmetric 5/7: список 01–05 + один macro-момент
+     precedent: Alethia (выноски) + Letterboxd (плотная типографика)
+     ============================================================ -->
+<section class="section section--bg section--tight" aria-labelledby="adv-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__idx mono">02 —</p>
+      <div class="sec-head__title">
+        <h2 id="adv-title">Что входит в подписку</h2>
+      </div>
+    </div>
+
+    <div class="adv">
+      <div class="adv__list">
+        <article class="adv__item">
+          <span class="adv__num">01</span>
+          <div>
+            <h3>4K HDR с Dolby Vision</h3>
+            <p>Зерно и цвет как в прокате.</p>
+          </div>
+        </article>
+        <article class="adv__item">
+          <span class="adv__num">02</span>
+          <div>
+            <h3>Ноль рекламы</h3>
+            <p>Даже на пробном периоде.</p>
+          </div>
+        </article>
+        <article class="adv__item">
+          <span class="adv__num">03</span>
+          <div>
+            <h3>Офлайн-режим</h3>
+            <p>Скачай и смотри без сети.</p>
+          </div>
+        </article>
+        <article class="adv__item">
+          <span class="adv__num">04</span>
+          <div>
+            <h3>Новые премьеры каждую неделю</h3>
+            <p>Каталог растёт без доплат.</p>
+          </div>
+        </article>
+        <article class="adv__item">
+          <span class="adv__num">05</span>
+          <div>
+            <h3>Одна подписка — все устройства семьи</h3>
+            <p>Телевизор, ноутбук, телефон.</p>
+          </div>
+        </article>
+      </div>
+
+      <figure class="adv__media reveal">
+        <img src="assets/img/macro-aperture.webp" width="1600" height="900" loading="lazy"
+             alt="Макро-снимок края плюс-апертуры в матовом чёрном лаке: холодная кромка света на металле">
+        <figcaption class="mono">Макро · апертура плюса · 100mm f/2.8</figcaption>
+      </figure>
+    </div>
+
+    <!-- proof teaser: доказательство и гарантия — в первом экране после hero -->
+    <aside class="proof-teaser" aria-label="Отзыв подписчика и гарантия">
+      <blockquote>«Ноль рекламы — я забыл, что это бывает.»</blockquote>
+      <p class="mono">Марина · триал</p>
+      <p class="mono proof-teaser__guarantee">Отмена в один клик · Возврат 14 дней · Поддержка 24/7</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================
+     03 · О ПРОДУКТЕ — exploded view объекта с hairline-выносками
+     precedent: Alethia (объект + подписи на выносках)
+     ============================================================ -->
+<section class="section section--ground" aria-labelledby="product-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__idx mono">03 —</p>
+      <div class="sec-head__title">
+        <h2 id="product-title">Что такое ОРБИТА+</h2>
+        <p>Онлайн-кинотеатр фантастики: научная фантастика, киберпанк, постапокалипсис, космоопера и фантастические сериалы.</p>
+      </div>
+    </div>
+
+    <div class="product">
+      <figure class="product__media reveal">
+        <img src="assets/img/hero-orbita.webp" width="900" height="1125" loading="lazy"
+             alt="Металлический диск с прорезанным плюсом и орбитальным кольцом — объект-символ ОРБИТА+">
+        <div class="product__pins" aria-hidden="true">
+          <span class="pin pin--1"><span class="pin__dot"></span><span class="pin__label">Каталог 512</span></span>
+          <span class="pin pin--2"><span class="pin__dot"></span><span class="pin__label">4K HDR · Dolby Vision</span></span>
+          <span class="pin pin--3"><span class="pin__dot"></span><span class="pin__label">Оффлайн на 5 устройств</span></span>
+        </div>
+      </figure>
+
+      <div class="product__text">
+        <p>ОРБИТА+ — онлайн-кинотеатр фантастики: научная фантастика, киберпанк, постапокалипсис, космоопера и фантастические сериалы. 500+ тайтлов в каталоге, подборки от редакции, рейтинги зрителей и полные трейлеры в 4K.</p>
+        <ul class="feature-list">
+          <li><b>01</b><span>Подборки от редакции — каждую неделю</span></li>
+          <li><b>02</b><span>Рейтинги зрителей и отзывы к каждому тайтлу</span></li>
+          <li><b>03</b><span>Полные трейлеры в 4K, локальные файлы</span></li>
+          <li><b>04</b><span>Субтитры на русском и английском</span></li>
+        </ul>
+        <p style="margin-top:24px"><a class="btn btn--ghost" href="about.html">Подробнее</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     04 · ВЫГОДА — full-bleed type statement поверх макро-кадра
+     precedent: Voltpile (постерная типографика) + Deed Delivery (свет меняет контент)
+     ============================================================ -->
+<section class="section section--bg section--airy benefit" aria-labelledby="benefit-title">
+  <div class="benefit__bg" aria-hidden="true">
+    <img src="assets/img/band-filmstrip.webp" width="1920" height="823" loading="lazy" alt="">
+  </div>
+  <div class="wrap benefit__inner">
+    <p class="mono" style="margin-bottom:24px">04 — Вечер, который не ушёл в рекламу</p>
+    <p class="benefit__quote" id="benefit-title">
+      Не «ещё один стриминг», а <em>вечер, который не ушёл в рекламу.</em>
+    </p>
+    <p class="benefit__cta"><a class="btn btn--lg" href="#trial">Смотреть бесплатно</a></p>
+  </div>
+</section>
+
+<!-- ============================================================
+     05 · СХЕМА РАБОТЫ — scroll-linked stepper 01–05 + сигнатурное движение
+     «кадры фильма»: пиксельная вспышка и проявка снимка
+     precedent: Deed Delivery (движение доказывает продукт)
+     ============================================================ -->
+<section class="section section--ground section--tight" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__idx mono">05 —</p>
+      <div class="sec-head__title">
+        <h2 id="how-title">Как это работает</h2>
+      </div>
+    </div>
+
+    <div class="workflow__frames">
+      <div class="workflow__viewport" id="frames" aria-hidden="true">
+        <figure class="frame is-on"><img src="assets/img/poster-01.webp" alt="" width="660" height="990" loading="lazy"></figure>
+        <figure class="frame"><img src="assets/img/poster-02.webp" alt="" width="660" height="990" loading="lazy"></figure>
+        <figure class="frame"><img src="assets/img/poster-03.webp" alt="" width="660" height="990" loading="lazy"></figure>
+        <figure class="frame"><img src="assets/img/poster-04.webp" alt="" width="660" height="990" loading="lazy"></figure>
+        <figure class="frame"><img src="assets/img/poster-05.webp" alt="" width="660" height="990" loading="lazy"></figure>
+      </div>
+      <div class="workflow__readout">
+        <dl>
+          <div><dt>Кадр</dt><dd id="frame-no">01 / 05</dd></div>
+          <div><dt>Битрейт</dt><dd>42 Мбит/с</dd></div>
+          <div><dt>Формат</dt><dd>4K HDR</dd></div>
+        </dl>
+        <p>Скролль перебирает кадры каталога: пока ты листаешь, снимок проявляется — так же, как кадры в 4K-исходнике.</p>
+      </div>
+    </div>
+
+    <ol class="steps" id="steps">
+      <li class="step is-active"><span class="step__num">01</span><h3>Оставь email</h3><p>Нажми «Смотреть бесплатно» и оставь email.</p><span class="step__arrow" aria-hidden="true"></span></li>
+      <li class="step"><span class="step__num">02</span><h3>Активируй триал</h3><p>Карта не требуется.</p><span class="step__arrow" aria-hidden="true"></span></li>
+      <li class="step"><span class="step__num">03</span><h3>Выбери фильм</h3><p>Смотри в 4K HDR на любом устройстве.</p><span class="step__arrow" aria-hidden="true"></span></li>
+      <li class="step"><span class="step__num">04</span><h3>Скачай офлайн</h3><p>Если летишь или нет сети.</p><span class="step__arrow" aria-hidden="true"></span></li>
+      <li class="step"><span class="step__num">05</span><h3>Отмена в один клик</h3><p>За 6 дней подписка продлится — отменить можно сразу.</p><span class="step__arrow" aria-hidden="true"></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     06 · ЦЕНЫ — одна равная тройка карточек на всей странице
+     precedent: Netflix (крупные обложки/равные кадры) + Shaga (цена в интерфейсе)
+     ============================================================ -->
+<section class="section section--bg" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__idx mono">06 —</p>
+      <div class="sec-head__title">
+        <h2 id="pricing-title">Тарифы</h2>
+        <p>Первые 7 дней любого тарифа — бесплатно. Карта не нужна.</p>
+      </div>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <h3 class="plan__name">СТАРТ</h3>
+        <p class="plan__price"><b>299 ₽</b><span>/ мес</span></p>
+        <ul>
+          <li>4K HDR на одном экране</li>
+          <li>Офлайн на 5 устройств</li>
+          <li>Каталог 500+ тайтлов</li>
+          <li>Рекламы нет</li>
+        </ul>
+        <a class="btn btn--ghost" href="#trial">Выбрать тариф</a>
+      </article>
+
+      <article class="plan plan--featured">
+        <span class="plan__badge">Выбор зрителей</span>
+        <h3 class="plan__name">ПРЕМИУМ</h3>
+        <p class="plan__price"><b>549 ₽</b><span>/ мес</span></p>
+        <ul>
+          <li>4K HDR, 6 экранов</li>
+          <li>Офлайн без ограничений</li>
+          <li>Ранний доступ к премьерам</li>
+          <li>Редакционные подборки</li>
+        </ul>
+        <a class="btn" href="#trial">Выбрать тариф</a>
+      </article>
+
+      <article class="plan">
+        <h3 class="plan__name">СЕМЕЙНЫЙ</h3>
+        <p class="plan__price"><b>799 ₽</b><span>/ мес</span></p>
+        <ul>
+          <li>6 профилей</li>
+          <li>Детский профиль</li>
+          <li>Всё из «Премиум»</li>
+          <li>Офлайн на всех экранах</li>
+        </ul>
+        <a class="btn btn--ghost" href="#trial">Выбрать тариф</a>
+      </article>
+    </div>
+
+    <p class="pricing__foot"><a class="link" href="subscription.html">Сравнить тарифы подробнее</a></p>
+  </div>
+</section>
+
+<!-- ============================================================
+     07 · О КОМПАНИИ — editorial 4/8 offset: снимок + цифры в моно
+     precedent: Letterboxd (редакционная сетка) + Alethia (показ предмета)
+     ============================================================ -->
+<section class="section section--ground section--airy" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__idx mono">07 —</p>
+      <div class="sec-head__title">
+        <h2 id="about-title">Кто делает ОРБИТА+</h2>
+      </div>
+    </div>
+
+    <div class="about">
+      <figure class="about__media reveal">
+        <img src="assets/img/team-grading.webp" width="1400" height="933" loading="lazy"
+             alt="Три человека в тёмной цветокоррекционной: силуэты у большого монитора, холодное свечение экрана на лицах">
+        <figcaption class="mono" style="margin-top:12px">Цветокоррекция · Москва · 2026</figcaption>
+      </figure>
+
+      <div class="about__text">
+        <p>ОРБИТА+ — стриминг, который делают фанаты фантастики для фанатов фантастики. Мы с 2019 года собираем каталог, переводим субтитры и ведём редакционные подборки.</p>
+        <div class="stats">
+          <div class="stat"><b>512</b><span>тайтлов в каталоге</span></div>
+          <div class="stat"><b>2019</b><span>год старта</span></div>
+          <div class="stat"><b>34</b><span>человека в штате</span></div>
+          <div class="stat"><b>12</b><span>редакторов и переводчиков</span></div>
+        </div>
+        <p style="margin-top:32px"><a class="btn btn--ghost" href="#trial">Смотреть бесплатно</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     08 · ОТЗЫВЫ — одна крупная цитата + две мелкие в моно
+     precedent: Letterboxd (атмосферная типографика и аккуратные подписи)
+     ============================================================ -->
+<section class="section section--bg" aria-labelledby="proof-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__idx mono">08 —</p>
+      <div class="sec-head__title">
+        <h2 id="proof-title">Что говорят зрители</h2>
+      </div>
+    </div>
+
+    <div class="proof">
+      <figure class="proof__big">
+        <blockquote>«Смотрю „Дюну“ второй раз и замечаю детали, которых не видел в кинотеатре — 4K HDR реально другой.»</blockquote>
+        <figcaption>
+          <img src="assets/img/poster-01.webp" width="660" height="990" loading="lazy" alt="Кадр из фильма — аватар отзыва Кирилла">
+          <span>
+            <span class="stars" aria-label="Оценка 5 из 5">★★★★★</span><br>
+            <span class="mono">Кирилл · подписант 2 года</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <div class="proof__side">
+        <figure>
+          <blockquote>«Ноль рекламы — я забыл, что это бывает.»</blockquote>
+          <figcaption><span class="stars" aria-label="Оценка 5 из 5">★★★★★</span> <span class="mono">Марина · триал</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote>«Наконец-то каталог, где постеры не сплющены в одну полосу.»</blockquote>
+          <figcaption><span class="stars" aria-label="Оценка 5 из 5">★★★★★</span> <span class="mono">Денис · план</span></figcaption>
+        </figure>
+        <p><a class="btn btn--ghost" href="#trial">Смотреть бесплатно</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     09 · СЕРТИФИКАТЫ — proof strip в линию, монохром
+     precedent: Shaga Odyssey (доказательные марки в ряд)
+     ============================================================ -->
+<section class="section section--ground" aria-labelledby="certs-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__idx mono">09 —</p>
+      <div class="sec-head__title">
+        <h2 id="certs-title">Лицензии и документы</h2>
+      </div>
+    </div>
+
+    <div class="certs">
+      <div class="cert">
+        <span class="cert__mark">ЛИЦЕНЗИЯ</span>
+        <p>Лицензия на право показа сериалов и фильмов.</p>
+        <span>до 2028</span>
+      </div>
+      <div class="cert">
+        <span class="cert__mark">ДОГОВОР</span>
+        <p>С правообладателями каталога — 140 тайтлов в активной лицензии.</p>
+        <span>140 тайтлов</span>
+      </div>
+      <div class="cert">
+        <span class="cert__mark">ISO 27001</span>
+        <p>Сертификат по хранению данных зрителей.</p>
+        <span>безопасность</span>
+      </div>
+      <div class="cert">
+        <span class="cert__mark">АССОЦИАЦИЯ</span>
+        <p>Членство в ассоциации видеосервисов России.</p>
+        <span>участник</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     10 · ГАРАНТИИ — colour-field band (панель), одно обещание крупно
+     precedent: Shaga Odyssey (крупное обещание + сетка цифр)
+     ============================================================ -->
+<section class="section section--panel section--airy" aria-labelledby="guar-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__idx mono">10 —</p>
+      <div class="sec-head__title">
+        <h2 id="guar-title">Гарантии</h2>
+      </div>
+    </div>
+
+    <div class="guarantees">
+      <div class="guarantees__promise">
+        <h3>Отмена — в один клик. Возврат — 14 дней. Ответ поддержки — 4 минуты.</h3>
+        <p style="margin-top:24px"><a class="btn btn--ghost" href="#trial">Смотреть бесплатно</a></p>
+      </div>
+      <div class="guarantees__grid">
+        <div>
+          <b>1 клик</b>
+          <p>Отмена в любой момент — без звонков и переписки.</p>
+        </div>
+        <div>
+          <b>14 дней</b>
+          <p>Возврат, если не понравилось, даже если уже смотрели.</p>
+        </div>
+        <div>
+          <b>4 мин</b>
+          <p>Техподдержка отвечает в чате, 24/7.</p>
+        </div>
+        <div class="is-accent">
+          <b>99,9%</b>
+          <p>Качество и доступность подписки.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     11 · ДОСТАВКА И ОПЛАТА — route-line с моно-подписями
+     precedent: Deed Delivery (маршрут как доказательство)
+     ============================================================ -->
+<section class="section section--bg section--tight" aria-labelledby="pay-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__idx mono">11 —</p>
+      <div class="sec-head__title">
+        <h2 id="pay-title">Оплата и продление</h2>
+      </div>
+    </div>
+
+    <div class="delivery">
+      <figure class="delivery__route" aria-hidden="true">
+        <!-- ASSUMPTION: схема маршрута оплаты — стилизованная линия, не географическая карта -->
+        <svg viewBox="0 0 420 260" fill="none" stroke-width="1.4">
+          <path d="M20 210 H120 a28 28 0 0 0 28-28 V70 a28 28 0 0 1 28-28 H250" stroke="#2A3450"/>
+          <path d="M20 210 H120 a28 28 0 0 0 28-28 V70 a28 28 0 0 1 28-28 H250" stroke="#7DF9C4" stroke-dasharray="4 10" opacity=".55" stroke-linecap="round"/>
+          <circle cx="20" cy="210" r="5" fill="#E9EEF8"/>
+          <circle cx="120" cy="210" r="5" fill="#E9EEF8"/>
+          <circle cx="148" cy="70" r="5" fill="#E9EEF8"/>
+          <circle cx="250" cy="42" r="5" fill="#E9EEF8"/>
+          <circle cx="392" cy="42" r="5" fill="#E9EEF8" opacity=".4"/>
+          <path d="M250 42 H392" stroke="#1B2338"/>
+          <text x="12" y="236" fill="#7C88A3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4">ЗАЯВКА</text>
+          <text x="106" y="236" fill="#7C88A3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4">ТРИАЛ</text>
+          <text x="120" y="46" fill="#7C88A3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4">ПРОБА</text>
+          <text x="236" y="24" fill="#7C88A3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4">ПРОДЛЕНИЕ</text>
+          <text x="330" y="76" fill="#7C88A3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.4">НАПОМИНАНИЕ</text>
+          <path d="M392 60 v22" stroke="#1B2338"/>
+        </svg>
+      </figure>
+
+      <div class="delivery__pay">
+        <div class="pay">
+          <b>Картой</b>
+          <p>Оплата банковской картой — Visa, Mastercard, МИР.</p>
+        </div>
+        <div class="pay">
+          <b>СБП</b>
+          <p>Оплата через Систему быстрых платежей по QR-коду.</p>
+        </div>
+        <div class="pay pay--refund">
+          <b>Возврат за 1 день</b>
+          <p>Возврат в течение 14 дней — деньги возвращаются на карту за 1 рабочий день. За 3 дня до списания приходит напоминание.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     12 · ПРИЗЫВ + ФОРМА — тёмный full-bleed close, реприз объекта
+     precedent: Alethia (объект + тихие подписи) + Shaga (CTA с ценой)
+     ============================================================ -->
+<section class="closer section--ground" id="trial" aria-labelledby="trial-title">
+  <div class="wrap closer__grid">
+    <div class="closer__form">
+      <form class="lead-form" id="lead-form" novalidate>
+        <h3 id="trial-title">Одна подписка — 500+ фантастических фильмов в 4K HDR</h3>
+        <p class="form-note">Первые 7 дней бесплатно. Карта не нужна.</p>
+
+        <div class="lead-form__row">
+          <label for="email">Email для входа в ОРБИТА+</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+                 placeholder="you@example.com" required aria-describedby="email-error">
+          <p class="form-error" id="email-error" role="alert"></p>
+        </div>
+
+        <div class="lead-form__row">
+          <div class="check">
+            <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+            <label for="consent">Согласен на обработку email и получение ссылки для активации триала</label>
+          </div>
+          <p class="form-error" id="consent-error" role="alert"></p>
+        </div>
+
+        <button class="btn btn--lg" type="submit">Начать бесплатно</button>
+
+        <div class="form-success" id="form-success" role="status" aria-live="polite">
+          <b>Готово — триал активируем.</b>
+          <p>Отправили ссылку для входа на <span id="success-mail"></span>. Если письма нет, проверьте «Спам» или напишите нам в Telegram.</p>
+        </div>
+
+        <ul class="closer__list">
+          <li>7 дней бесплатно — без карты и без автосписаний в первый день</li>
+          <li>Доступ ко всем 500+ тайтлам сразу</li>
+          <li>Отмена в один клик в любой момент</li>
+        </ul>
+      </form>
+    </div>
+
+    <div class="closer__obj" aria-hidden="true">
+      <img src="assets/img/hero-orbita.webp" width="900" height="1125" loading="lazy" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     13 · КОНТАКТЫ — моно-список каналов + стилизованная карта
+     precedent: Shaga Odyssey (терминальные ссылки, метки)
+     ============================================================ -->
+<section class="section section--bg section--airy" aria-labelledby="contacts-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__idx mono">13 —</p>
+      <div class="sec-head__title">
+        <h2 id="contacts-title">Связаться</h2>
+      </div>
+    </div>
+
+    <div class="contacts">
+      <figure class="contacts__map" aria-hidden="true">
+        <!-- ASSUMPTION: схематичная карта квартала Бакунинская — не географическая карта, маршрут условный -->
+        <svg viewBox="0 0 640 420" fill="none">
+          <rect x="0" y="0" width="640" height="420" fill="#030407"/>
+          <path d="M0 300 C 160 250 260 330 420 290 S 640 240 640 260" stroke="#0F1524" stroke-width="26"/>
+          <path d="M0 300 C 160 250 260 330 420 290 S 640 240 640 260" stroke="#131A2E" stroke-width="1.4"/>
+          <g stroke="#131A2E" stroke-width="1.2">
+            <path d="M0 80 H640"/><path d="M0 150 H640"/><path d="M0 360 H640"/>
+            <path d="M90 0 V420"/><path d="M210 0 V420"/><path d="M330 0 V420"/><path d="M470 0 V420"/><path d="M580 0 V420"/>
+          </g>
+          <path d="M330 420 V150 H470" stroke="#2A3450" stroke-width="1.6" stroke-dasharray="3 7"/>
+          <circle cx="470" cy="150" r="9" stroke="#E9EEF8" stroke-width="1.6"/>
+          <circle cx="470" cy="150" r="3" fill="#E9EEF8"/>
+          <text x="488" y="146" fill="#A8B3CC" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="1.4">БАКУНИНСКАЯ 32</text>
+          <text x="20" y="40" fill="#7C88A3" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.6">МОСКВА · ОФИС ПО ПРЕДВАРИТЕЛЬНОЙ ЗАПИСИ</text>
+        </svg>
+      </figure>
+
+      <div class="contacts__list">
+        <dl>
+          <div>
+            <dt>Телефон</dt>
+            <dd><a href="tel:+74951204590">+7 495 120-45-90</a><small>Ежедневно 9:00–22:00</small></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:hello@orbita-plus.ru">hello@orbita-plus.ru</a><small>Ответ за 4 минуты в чате</small></dd>
+          </div>
+          <div>
+            <dt>Telegram</dt>
+            <dd><a href="https://t.me/orbita_plus" rel="noopener">@orbita_plus</a></dd>
+          </div>
+          <div>
+            <dt>WhatsApp</dt>
+            <dd><a href="https://wa.me/74951204590" rel="noopener">+7 495 120-45-90</a></dd>
+          </div>
+          <div>
+            <dt>Офис</dt>
+            <dd>Москва, ул. Бакунинская, 32, стр. 1<small>По предварительной записи</small></dd>
+          </div>
+        </dl>
+        <p style="margin-top:32px"><a class="btn btn--ghost" href="mailto:hello@orbita-plus.ru">Написать</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     14 · ПОДВАЛ — гигантский словомарк, обрезанный нижним краем + 4 колонки
+     precedent: Voltpile (brand wordmark band) + Shaga (mono-ссылки)
+     ============================================================ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <span class="display" style="font-size:20px;letter-spacing:-.02em">ОРБИТА+</span>
+        <p>ОРБИТА+ — стриминг фантастического кино. 500+ фильмов и сериалов в 4K HDR без рекламы.</p>
+        <div class="socials">
+          <a href="https://t.me/orbita_plus" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m21 4-3 16-6-4-3 3v-5l9-8-11 6-3-1 2-3 13-5z"/></svg></a>
+          <a href="https://vk.com/orbita_plus" rel="noopener" aria-label="ВКонтакте"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 9.5c1.5 3 3 4 4.5 4.5M12 8.5v7"/></svg></a>
+          <a href="https://www.youtube.com/@orbita_plus" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h3>Навигация</h3>
+        <ul>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="genres.html">Жанры</a></li>
+          <li><a href="catalog.html?sort=new">Премьеры</a></li>
+          <li><a href="subscription.html">Подписка</a></li>
+          <li><a href="about.html">О сервисе</a></li>
+          <li><a href="#contacts-title">Поддержка</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Подписка</h3>
+        <ul>
+          <li><a href="subscription.html#plans">Тарифы</a></li>
+          <li><a href="#trial">Пробные 7 дней</a></li>
+          <li><a href="#pricing">Что входит</a></li>
+          <li><a href="subscription.html#faq">Вопросы</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Помощь</h3>
+        <ul>
+          <li><a href="mailto:hello@orbita-plus.ru">Поддержка</a></li>
+          <li><a href="tel:+74951204590">+7 495 120-45-90</a></li>
+          <li><a href="#contacts-title">Офис</a></li>
+          <li><a href="#trial">Промокод партнёра</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p>ООО «Орбита Плюс» · ИНН 7701234567 · ОГРН 1177700000000</p>
+      <p>© 2026 ОРБИТА+. Все фильмы — лицензионные.</p>
+    </div>
+  </div>
+
+  <div class="footer__marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>ОРБИТА+</span><span>ОРБИТА+</span><span>ОРБИТА+</span><span>ОРБИТА+</span>
+    </div>
+  </div>
+</footer>
+
+<!-- мобильный липкий CTA -->
+<div class="sticky-cta" id="sticky-cta">
+  <a class="btn" href="#trial">Смотреть бесплатно 7 дней</a>
+</div>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>
